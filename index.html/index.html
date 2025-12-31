@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{
+  min-height:100vh;
+  background:linear-gradient(135deg,#667eea,#764ba2,#f7971e);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.card{
+  background:rgba(255,255,255,0.2);
+  backdrop-filter:blur(16px);
+  border-radius:28px;
+  padding:50px 40px;
+  width:90%;
+  max-width:480px;
+  text-align:center;
+  box-shadow:0 40px 90px rgba(0,0,0,0.35);
+  color:#fff;
+  animation:fadeIn 1s ease;
+}
+
+h1{
+  font-size:34px;
+  font-weight:700;
+  margin-bottom:10px;
+}
+
+.subtitle{
+  font-size:15px;
+  opacity:0.9;
+}
+
+input{
+  width:100%;
+  padding:16px;
+  margin:28px 0;
+  border-radius:14px;
+  border:none;
+  outline:none;
+  font-size:16px;
+}
+
+button{
+  padding:15px 44px;
+  border-radius:45px;
+  border:none;
+  background:linear-gradient(90deg,#ffd200,#ff9f1c);
+  color:#000;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+  transition:all .3s ease;
+}
+
+button:hover{
+  transform:translateY(-3px) scale(1.05);
+}
+
+.wish{display:none}
+
+.wish h2{
+  font-size:32px;
+  margin-bottom:14px;
+}
+
+.message{
+  font-size:15px;
+  line-height:1.8;
+  opacity:0.95;
+}
+
+.year{
+  margin-top:22px;
+  font-size:48px;
+  font-weight:700;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* Responsive Design */
+@media (max-width: 768px){
+  .card{
+    padding:40px 28px;
+  }
+  h1{
+    font-size:28px;
+  }
+  .wish h2{
+    font-size:26px;
+  }
+  .year{
+    font-size:40px;
+  }
+}
+
+@media (max-width: 480px){
+  .card{
+    padding:34px 22px;
+    border-radius:22px;
+  }
+  h1{
+    font-size:24px;
+  }
+  .subtitle{
+    font-size:14px;
+  }
+  input{
+    padding:14px;
+    font-size:15px;
+  }
+  button{
+    padding:14px 36px;
+    font-size:15px;
+  }
+  .message{
+    font-size:14px;
+  }
+  .year{
+    font-size:36px;
+  }
+}
+
+@media (min-width: 1200px){
+  .card{
+    max-width:520px;
+  }
+  h1{
+    font-size:38px;
+  }
+  .year{
+    font-size:56px;
+  }
+}
+  to{opacity:1;transform:translateY(0)}
+}
+</style>
+</head>
+<body>
+
+<div class="card" id="formBox">
+  <h1>✨ Happy New Year ✨</h1>
+  <p class="subtitle">A warm wish for you</p>
+  <input type="text" id="nameInput" placeholder="Enter your name">
+  <button onclick="showWish()">Open Wish 🎉</button>
+</div>
+
+<div class="card wish" id="wishBox">
+  <h2 id="wishText"></h2>
+  <p class="message">
+Happy New Year to you all 🎉<br>
+May this new year bring peace, success, and lots of happiness into your lives.<br>
+May Allah keep you all healthy, safe, and happy.
+</p>
+  <div class="year">2026 ✨</div>
+</div>
+
+<script>
+function showWish(){
+  const name=document.getElementById('nameInput').value.trim();
+  if(!name){alert('Please enter your name');return}
+  document.getElementById('formBox').style.display='none';
+  document.getElementById('wishBox').style.display='block';
+  document.getElementById('wishText').innerText=`Happy New Year, ${name}!`;
+}
+</script>
+
+</body>
+</html>
